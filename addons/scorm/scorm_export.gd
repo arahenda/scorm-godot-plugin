@@ -4,6 +4,7 @@ extends EditorExportPlugin
 @export var auto_zip := true # Please, reset the Editor after changing this value.
 @export var default_zip_filename := "scorm.zip"
 
+const ZIP_COMPRESSION_LEVEL: ZIPPacker.CompressionLevel = ZIPPacker.COMPRESSION_DEFAULT
 const MANIFEST_FILENAME := "imsmanifest.xml"
 const SCORMJS_FILENAME := "scorm.js"
 
@@ -97,6 +98,8 @@ func _write_zip_file(dest_path: String = export_dir_path, zip_filename: String =
 	"""Searches all files in the 'dest_path' and add then into the 'zip_filename' archive."""
 	print(_pmsg("Preparing to Zip exported files... Others .zip files will be ignored."))
 	var writer := ZIPPacker.new()
+	writer.compression_level = ZIP_COMPRESSION_LEVEL
+
 	var err := writer.open("%s/%s" % [dest_path, zip_filename])
 	assert(err == OK, _pmsg("An error occurred when trying to open the path '%s/%s'." % [dest_path, zip_filename]))
 
