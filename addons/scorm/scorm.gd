@@ -147,6 +147,15 @@ func get_lesson_status() -> LessonStatus:
 		return LessonStatus.NOT_ATTEMPTED
 	return dme.get_value()
 
+# NOTE: We define this as a public function to facilitate the initialization process by the
+# caller Node. As this is a Global Node, it will be `ready` before the rest of the scene.
+func sync_state() -> void:
+	# Syncronize object state with the LMS to build the `dme_lookup` Dict
+	for attr in Attributes.values():
+		var dme := lms_get_attr(attr)
+		# Signal the UI
+		attribute_updated.emit(attr, dme.get_value())
+
 
 ## Direct access
 func lms_get_attr(attribute: Attributes) -> DME:
@@ -234,6 +243,9 @@ func _value_ext2type(attribute: Attributes, value: Variant) -> Variant:
 		Scorm.Attributes.SCORE_MIN:
 			return int(value)
 		Scorm.Attributes.LESSON_STATUS:
+			if value == '':		# GDScript checks types also, so only `String` will match
+				# Default value
+				value = LESSON_STATUS_TXT[LessonStatus.NOT_ATTEMPTED]
 			return TXT2LESSON_STATUS[value]
 		_:
 			push_error("Error! Attribute '%s' with value '%s' not mapped." % [attribute, value])
@@ -242,21 +254,16 @@ func _value_ext2type(attribute: Attributes, value: Variant) -> Variant:
 
 var js_scorm
 class MockScorm:
-	const _mock_msg := "Mocked object"
-
 	var reachedEnd: bool
 	func getValue(key: String) -> Variant:
-		print(_mock_msg)
 		return ""
 	func setValue(key: String, val: Variant) -> void:
-		print(_mock_msg)
 		return
 	func commit() -> void:
-		print(_mock_msg)
-		return
+		print("Mocked commit...")
 	func printDebugInfo() -> void:
-		print("Mock debug info")
-		return
+		print("Mocked debug info...")
+
 
 func _init():
 	js_scorm = JavaScriptBridge.get_interface("scorm")
@@ -267,12 +274,3 @@ func _init():
 	for k in LESSON_STATUS_TXT:
 		var v = LESSON_STATUS_TXT[k]
 		TXT2LESSON_STATUS[v] = k
-
-
-func _ready() -> void:
-	# Syncronize object state with the LMS. Builds the dme_lookup Dictionary
-	# NOTE: Refenciates 'Scorm' Global, so it needs to run after the Node is ready.
-	for attr in Attributes.values():
-		var dme := lms_get_attr(attr)
-		# Signal the UI
-		attribute_updated.emit(attr, dme.get_value())

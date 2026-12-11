@@ -11,18 +11,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_w1fyk")
 
-[node name="AutoRefreshToggle" type="CheckButton" parent="." unique_id=423214501]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -107.5
-offset_top = 64.0
-offset_right = 107.5
-offset_bottom = 95.0
-grow_horizontal = 2
-text = "Auto Refresh on Send"
-
 [node name="Container" type="VBoxContainer" parent="." unique_id=1780575739]
 layout_mode = 1
 anchors_preset = 8
@@ -30,10 +18,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -252.0
-offset_top = -142.5
-offset_right = 252.0
-offset_bottom = -41.5
+offset_left = -493.77777
+offset_top = -101.0
+offset_right = 493.77783
+offset_bottom = 101.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -64,15 +52,26 @@ layout_mode = 2
 [node name="ResultLabel" type="Label" parent="Container/ScoreLine" unique_id=1193240608]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Current Score:"
+text = "Cur. Score:"
 
 [node name="ScoreValue" type="Label" parent="Container/ScoreLine" unique_id=345003024]
-custom_minimum_size = Vector2(165, 0)
+custom_minimum_size = Vector2(264, 0)
 layout_mode = 2
+horizontal_alignment = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Container/ScoreLine" unique_id=1240067895]
+custom_maximum_size = Vector2(68, 31)
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="ScoreRefreshButton" type="Button" parent="Container/ScoreLine" unique_id=1391482069]
+visible = false
 layout_mode = 2
 text = "Refresh"
+
+[node name="MarginContainer3" type="MarginContainer" parent="Container" unique_id=786815988]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
 
 [node name="SessionTimeLine" type="HBoxContainer" parent="Container" unique_id=1357444528]
 visible = false
@@ -116,6 +115,10 @@ layout_mode = 2
 layout_mode = 2
 text = "Refresh"
 
+[node name="MarginContainer4" type="MarginContainer" parent="Container" unique_id=560126142]
+visible = false
+layout_mode = 2
+
 [node name="CompletionStatusLine" type="HBoxContainer" parent="Container" unique_id=1238686880]
 visible = false
 layout_mode = 2
@@ -146,6 +149,10 @@ layout_mode = 2
 [node name="CompletionStatusRefreshButton" type="Button" parent="Container/CompletionStatusLine" unique_id=789947737]
 layout_mode = 2
 text = "Refresh"
+
+[node name="MarginContainer5" type="MarginContainer" parent="Container" unique_id=1536950929]
+visible = false
+layout_mode = 2
 
 [node name="SuccessStatusLine" type="HBoxContainer" parent="Container" unique_id=1143739883]
 visible = false
@@ -194,69 +201,9 @@ layout_mode = 2
 disabled = true
 text = "Refresh"
 
-[node name="CustomPropLine" type="HBoxContainer" parent="Container" unique_id=419852776]
+[node name="MarginContainer6" type="MarginContainer" parent="Container" unique_id=436187043]
+visible = false
 layout_mode = 2
-
-[node name="LeftContainer" type="VBoxContainer" parent="Container/CustomPropLine" unique_id=603205145]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Container/CustomPropLine/LeftContainer" unique_id=946506191]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Container/CustomPropLine/LeftContainer/HBoxContainer" unique_id=1084470445]
-layout_mode = 2
-text = "Custom Prop:"
-
-[node name="CustomPropAttr" type="TextEdit" parent="Container/CustomPropLine/LeftContainer/HBoxContainer" unique_id=1824583003]
-custom_minimum_size = Vector2(200, 35)
-layout_mode = 2
-placeholder_text = "cmi.attribute"
-context_menu_enabled = false
-caret_blink = true
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="Container/CustomPropLine/LeftContainer" unique_id=1713697596]
-layout_mode = 2
-
-[node name="LabelValue" type="Label" parent="Container/CustomPropLine/LeftContainer/HBoxContainer2" unique_id=618145515]
-layout_mode = 2
-text = "Value:"
-
-[node name="CustomPropInput" type="TextEdit" parent="Container/CustomPropLine/LeftContainer/HBoxContainer2" unique_id=129617843]
-custom_minimum_size = Vector2(100, 35)
-layout_mode = 2
-placeholder_text = "value"
-caret_blink = true
-
-[node name="ButtonContainer" type="CenterContainer" parent="Container/CustomPropLine/LeftContainer/HBoxContainer2" unique_id=245622234]
-custom_minimum_size = Vector2(160, 0)
-layout_mode = 2
-
-[node name="CustomPropSubmitButton" type="Button" parent="Container/CustomPropLine/LeftContainer/HBoxContainer2/ButtonContainer" unique_id=1987333843]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_vertical = 4
-text = "Submit"
-
-[node name="MarginContainer" type="MarginContainer" parent="Container/CustomPropLine" unique_id=25351088]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="VSeparator" type="VSeparator" parent="Container/CustomPropLine" unique_id=201945784]
-layout_mode = 2
-
-[node name="ResultLabel" type="Label" parent="Container/CustomPropLine" unique_id=674603627]
-layout_mode = 2
-text = "Current Custom Value:"
-
-[node name="CustomPropValue" type="Label" parent="Container/CustomPropLine" unique_id=1601398768]
-custom_minimum_size = Vector2(101, 0)
-layout_mode = 2
-autowrap_mode = 2
-
-[node name="CustomPropRefreshButton" type="Button" parent="Container/CustomPropLine" unique_id=634289155]
-layout_mode = 2
-size_flags_vertical = 4
-text = "Refresh"
 
 [node name="LessonStatus" type="HBoxContainer" parent="Container" unique_id=350525911]
 layout_mode = 2
@@ -269,7 +216,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="Container/LessonStatus/LeftContainer/HBoxContainer" unique_id=146602227]
 layout_mode = 2
-text = "Lesson Status:"
+text = "Lesson Status: "
 
 [node name="Completed" type="Button" parent="Container/LessonStatus/LeftContainer/HBoxContainer" unique_id=1080941605]
 layout_mode = 2
@@ -296,15 +243,102 @@ layout_mode = 2
 
 [node name="ResultLabel" type="Label" parent="Container/LessonStatus" unique_id=1397903535]
 layout_mode = 2
-text = "Current Lesson Status:"
+text = "Cur. Lesson Status:"
 
 [node name="CompletionStatusValue" type="Label" parent="Container/LessonStatus" unique_id=1893936362]
-custom_minimum_size = Vector2(102, 0)
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Container/LessonStatus" unique_id=1905170702]
+custom_minimum_size = Vector2(68, 31)
 layout_mode = 2
 
 [node name="CompletionStatusRefreshButton" type="Button" parent="Container/LessonStatus" unique_id=1189491797]
+visible = false
 layout_mode = 2
 text = "Refresh"
+
+[node name="MarginContainer7" type="MarginContainer" parent="Container" unique_id=1915456048]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="CustomPropLine" type="HBoxContainer" parent="Container" unique_id=419852776]
+layout_mode = 2
+
+[node name="LeftContainer" type="VBoxContainer" parent="Container/CustomPropLine" unique_id=603205145]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Container/CustomPropLine/LeftContainer" unique_id=946506191]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Container/CustomPropLine/LeftContainer/HBoxContainer" unique_id=1084470445]
+layout_mode = 2
+text = "Custom Prop:"
+
+[node name="CustomPropAttr" type="TextEdit" parent="Container/CustomPropLine/LeftContainer/HBoxContainer" unique_id=1824583003]
+custom_minimum_size = Vector2(200, 35)
+layout_mode = 2
+placeholder_text = "cmi.attribute"
+context_menu_enabled = false
+caret_blink = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Container/CustomPropLine/LeftContainer" unique_id=1713697596]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Container/CustomPropLine/LeftContainer/HBoxContainer2" unique_id=1954975028]
+custom_minimum_size = Vector2(53, 0)
+layout_mode = 2
+
+[node name="LabelValue" type="Label" parent="Container/CustomPropLine/LeftContainer/HBoxContainer2" unique_id=618145515]
+layout_mode = 2
+text = "Value:"
+
+[node name="CustomPropInput" type="TextEdit" parent="Container/CustomPropLine/LeftContainer/HBoxContainer2" unique_id=129617843]
+custom_minimum_size = Vector2(100, 35)
+layout_mode = 2
+placeholder_text = "value"
+caret_blink = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="Container/CustomPropLine/LeftContainer/HBoxContainer2" unique_id=781688966]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+
+[node name="ButtonContainer" type="CenterContainer" parent="Container/CustomPropLine/LeftContainer/HBoxContainer2" unique_id=245622234]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+
+[node name="CustomPropSubmitButton" type="Button" parent="Container/CustomPropLine/LeftContainer/HBoxContainer2/ButtonContainer" unique_id=1987333843]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Submit"
+
+[node name="MarginContainer" type="MarginContainer" parent="Container/CustomPropLine" unique_id=25351088]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VSeparator" type="VSeparator" parent="Container/CustomPropLine" unique_id=201945784]
+layout_mode = 2
+
+[node name="ResultLabel" type="Label" parent="Container/CustomPropLine" unique_id=674603627]
+layout_mode = 2
+text = "Cur. Custom Value:"
+
+[node name="CustomPropValue" type="Label" parent="Container/CustomPropLine" unique_id=1601398768]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+horizontal_alignment = 2
+autowrap_mode = 2
+
+[node name="CustomPropRefreshButton" type="Button" parent="Container/CustomPropLine" unique_id=634289155]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Refresh"
+
+[node name="MarginContainer8" type="MarginContainer" parent="Container" unique_id=1149336121]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
 
 [node name="Button" type="HBoxContainer" parent="." unique_id=1843918263]
 layout_mode = 1
@@ -326,18 +360,17 @@ layout_mode = 2
 text = "Debug Info:"
 
 [node name="MarginContainer" type="MarginContainer" parent="Button" unique_id=2006627143]
-custom_minimum_size = Vector2(10, 0)
+custom_minimum_size = Vector2(5, 0)
 layout_mode = 2
 
 [node name="InfoButton" type="Button" parent="Button" unique_id=1881760993]
 layout_mode = 2
-text = "Print"
+text = "Console Print"
 
 [node name="MarginContainer3" type="MarginContainer" parent="Button" unique_id=48970487]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 
-[connection signal="toggled" from="AutoRefreshToggle" to="." method="_on_auto_refresh_toggle_toggled"]
 [connection signal="pressed" from="Container/ScoreLine/ScoreSubmitButton" to="." method="_on_score_submit_button_pressed"]
 [connection signal="pressed" from="Container/ScoreLine/ScoreRefreshButton" to="." method="_on_score_refresh_button_pressed"]
 [connection signal="pressed" from="Container/SessionTimeLine/SessionTimeSubmitButton" to="." method="_on_session_time_submit_button_pressed"]
@@ -346,10 +379,10 @@ layout_mode = 2
 [connection signal="pressed" from="Container/CompletionStatusLine/CompletionStatusRefreshButton" to="." method="_on_status_refresh_button_pressed"]
 [connection signal="pressed" from="Container/SuccessStatusLine/SuccessStatusSubmitButton" to="." method="_on_success_status_submit_button_pressed"]
 [connection signal="pressed" from="Container/SuccessStatusLine/SuccessStatusRefreshButton" to="." method="_on_success_status_refresh_button_pressed"]
-[connection signal="pressed" from="Container/CustomPropLine/LeftContainer/HBoxContainer2/ButtonContainer/CustomPropSubmitButton" to="." method="_on_custom_prop_submit_button_pressed"]
-[connection signal="pressed" from="Container/CustomPropLine/CustomPropRefreshButton" to="." method="_on_custom_prop_refresh_button_pressed"]
 [connection signal="pressed" from="Container/LessonStatus/LeftContainer/HBoxContainer/Completed" to="." method="_on_complete_pressed"]
 [connection signal="pressed" from="Container/LessonStatus/LeftContainer/HBoxContainer/Incomplete" to="." method="_on_incomplete_pressed"]
 [connection signal="pressed" from="Container/LessonStatus/LeftContainer/HBoxContainer/Passed" to="." method="_on_passed_pressed"]
 [connection signal="pressed" from="Container/LessonStatus/LeftContainer/HBoxContainer/Failed" to="." method="_on_failed_pressed"]
+[connection signal="pressed" from="Container/CustomPropLine/LeftContainer/HBoxContainer2/ButtonContainer/CustomPropSubmitButton" to="." method="_on_custom_prop_submit_button_pressed"]
+[connection signal="pressed" from="Container/CustomPropLine/CustomPropRefreshButton" to="." method="_on_custom_prop_refresh_button_pressed"]
 [connection signal="pressed" from="Button/InfoButton" to="." method="_on_info_button_pressed"]
