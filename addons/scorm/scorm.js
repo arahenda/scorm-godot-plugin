@@ -249,6 +249,27 @@ var scorm = {
       );
       return;
     }
+  },
+  printDebugInfo: function() {
+    console.log("LMS Data:");
+    console.log("=== score");
+    console.log(scorm.getValue("cmi.core.score.raw"));
+    console.log("=== lesson_status");
+    console.log(scorm.getValue("cmi.core.lesson_status"));
+    console.log("=== entry RO");
+    console.log(scorm.getValue("cmi.core.entry"));
+    //   console.log('exit');   // WO
+    //   console.log(scorm.get_value("cmi.core.exit"));
+    console.log("=== total_time RO");
+    console.log(scorm.getValue("cmi.core.total_time"));
+    console.log("=== lesson_location (bookmark)");
+    console.log(scorm.getValue("cmi.core.lesson_location"));
+    console.log("=== suspend_data");
+    console.log(scorm.getValue("cmi.suspend_data"));
+    console.log("=== launch_data RO");
+    console.log(scorm.getValue("cmi.launch_data"));
+    console.log("=== Supported features");
+    console.log(scorm.getValue('cmi.core._children'));
   }
 };
 
@@ -290,24 +311,6 @@ function doStart() {
       //   currentPage = 0;
     }
   }
-  console.log("=== score");
-  console.log(scorm.getValue("cmi.core.score.raw"));
-  console.log("=== lesson_status");
-  console.log(scorm.getValue("cmi.core.lesson_status"));
-  console.log("=== entry RO");
-  console.log(scorm.getValue("cmi.core.entry"));
-  //   console.log('exit');   // WO
-  //   console.log(scorm.get_value("cmi.core.exit"));
-  console.log("=== total_time RO");
-  console.log(scorm.getValue("cmi.core.total_time"));
-  console.log("=== lesson_location (bookmark)");
-  console.log(scorm.getValue("cmi.core.lesson_location"));
-  console.log("=== suspend_data");
-  console.log(scorm.getValue("cmi.suspend_data"));
-  console.log("=== launch_data RO");
-  console.log(scorm.getValue("cmi.launch_data"));
-  console.log("=== Supported features");
-  console.log(scorm.getValue('cmi.core._children'));
 }
 
 function doUnload(pressedExit) {

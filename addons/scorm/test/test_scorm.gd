@@ -4,11 +4,11 @@ extends Control
 
 @onready var score_input := $Container/ScoreLine/Score
 @onready var score_value := $Container/ScoreLine/ScoreValue
+# NOTE: Write only on SCORM v1.2
 @onready var session_time_input := $Container/SessionTimeLine/SessionTime
 @onready var session_time_value := $Container/SessionTimeLine/SessionTimeValue
 @onready var success_status_input := $Container/SuccessStatusLine/SuccessStatusOptionButton
 @onready var success_status_value := $Container/SuccessStatusLine/SuccessStatusValue
-#@onready var lesson_status_value := $Container/CompletionStatusLine/CompletionStatusValue
 @onready var lesson_status_value := $Container/LessonStatus/CompletionStatusValue
 @onready var custom_prop_attr := $Container/CustomPropLine/LeftContainer/HBoxContainer/CustomPropAttr
 @onready var custom_prop_input := $Container/CustomPropLine/LeftContainer/HBoxContainer2/CustomPropInput
@@ -57,13 +57,13 @@ func _on_score_refresh_button_pressed() -> void:
 
 
 func _on_session_time_submit_button_pressed():
-	print("Session time: %s" % session_time_input.text)
-	print("Session time is managed by the Scorm plugin automatically.")
+	#print("Session time: %s" % session_time_input.text)
+	print("Session time is Write Only and is managed by the Scorm plugin automatically.")
 	# Scorm.set_session_time(float(session_time_input.text))
 
 
 func _on_session_time_refresh_button_pressed():
-	print("Get session not available. Attribute is WO.")
+	print("Get session not available. Attribute is Write Only.")
 	#session_time_value.text = str(Scorm.get_session_time())
 
 
@@ -80,7 +80,7 @@ func _on_status_refresh_button_pressed() -> void:
 
 func _on_success_status_submit_button_pressed():
 	# NOTE: The order of the options must be the same of the Scorm's SucessStatus enum
-	print("success_status isnt supported by SCORM 1.2.")
+	print("success_status isn't supported by SCORM 1.2.")
 	# var val: Scorm.SuccessStatus = success_status_input.get_item_index(success_status_input.get_selected_id())
 	# Scorm.set_sucess_status(val)
 
@@ -112,3 +112,10 @@ func _on_passed_pressed():
 
 func _on_failed_pressed():
 	Scorm.set_lesson_status(Scorm.LessonStatus.FAILED)
+
+
+func _on_info_button_pressed() -> void:
+	Scorm.lms_print_debug_info()
+	print("Scorm plugin Data:")
+	print("=== score %d" % Scorm.get_score())
+	print("=== lesson_status %d" % Scorm.get_lesson_status())

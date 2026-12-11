@@ -200,6 +200,9 @@ func lms_set_attr_raw(attribute_txt: String, value_txt: String) -> void:
 func lms_commit() -> void:
 	js_scorm.commit()
 
+func lms_print_debug_info() -> void:
+	js_scorm.printDebugInfo()
+
 
 # Misc
 func _pmsg(msg: String) -> String:
@@ -253,13 +256,25 @@ class MockScorm:
 	func commit() -> void:
 		print(_mock_msg)
 		return
-
+	func printDebugInfo() -> void:
+		print("Mock debug info")
+		return
 
 func _init():
 	js_scorm = JavaScriptBridge.get_interface("scorm")
 	if !js_scorm:
 		js_scorm = MockScorm.new()
-
+	
+	# Build TXT2LESSON_STATUS
 	for k in LESSON_STATUS_TXT:
 		var v = LESSON_STATUS_TXT[k]
 		TXT2LESSON_STATUS[v] = k
+
+
+func _ready() -> void:
+	# Syncronize object state with the LMS. Builds the dme_lookup Dictionary
+	# NOTE: Refenciates 'Scorm' Global, so it needs to run after the Node is ready.
+	for attr in Attributes.values():
+		var dme := lms_get_attr(attr)
+		# Signal the UI
+		attribute_updated.emit(attr, dme.get_value())

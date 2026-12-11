@@ -106,10 +106,10 @@ layout_mode = 2
 [node name="ResultLabel" type="Label" parent="Container/SessionTimeLine" unique_id=1936612694]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Current:"
+text = "Current Time:"
 
 [node name="SessionTimeValue" type="Label" parent="Container/SessionTimeLine" unique_id=671456060]
-custom_minimum_size = Vector2(100, 0)
+custom_minimum_size = Vector2(170, 0)
 layout_mode = 2
 
 [node name="SessionTimeRefreshButton" type="Button" parent="Container/SessionTimeLine" unique_id=1092917098]
@@ -306,6 +306,37 @@ layout_mode = 2
 layout_mode = 2
 text = "Refresh"
 
+[node name="Button" type="HBoxContainer" parent="." unique_id=1843918263]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -41.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer2" type="MarginContainer" parent="Button" unique_id=1129596826]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InfoLabel" type="Label" parent="Button" unique_id=656101880]
+layout_mode = 2
+text = "Debug Info:"
+
+[node name="MarginContainer" type="MarginContainer" parent="Button" unique_id=2006627143]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="InfoButton" type="Button" parent="Button" unique_id=1881760993]
+layout_mode = 2
+text = "Print"
+
+[node name="MarginContainer3" type="MarginContainer" parent="Button" unique_id=48970487]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
 [connection signal="toggled" from="AutoRefreshToggle" to="." method="_on_auto_refresh_toggle_toggled"]
 [connection signal="pressed" from="Container/ScoreLine/ScoreSubmitButton" to="." method="_on_score_submit_button_pressed"]
 [connection signal="pressed" from="Container/ScoreLine/ScoreRefreshButton" to="." method="_on_score_refresh_button_pressed"]
@@ -321,3 +352,4 @@ text = "Refresh"
 [connection signal="pressed" from="Container/LessonStatus/LeftContainer/HBoxContainer/Incomplete" to="." method="_on_incomplete_pressed"]
 [connection signal="pressed" from="Container/LessonStatus/LeftContainer/HBoxContainer/Passed" to="." method="_on_passed_pressed"]
 [connection signal="pressed" from="Container/LessonStatus/LeftContainer/HBoxContainer/Failed" to="." method="_on_failed_pressed"]
+[connection signal="pressed" from="Button/InfoButton" to="." method="_on_info_button_pressed"]
