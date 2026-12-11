@@ -153,9 +153,7 @@ func lms_get_attr(attribute: Attributes) -> DME:
 	_logv("> lms_get_attr '%s'" % [ATTRIBUTES_TXT[attribute]])
 	var lms_value = js_scorm.getValue(ATTRIBUTES_TXT[attribute])
 	_logv("> lms_value '%s'" % [lms_value])
-	if !lms_value:
-		_logv("> Value no present in LMS.")
-		return null
+
 	var sanitized_value := _value_ext2type(attribute, lms_value)
 	_logv("> sanitized_value '%s'" % [sanitized_value])
 	if sanitized_value == null:
